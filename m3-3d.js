@@ -1582,6 +1582,27 @@ function gerakStik(e){
   KNOB.style.transform = "translate(" + dx.toFixed(1) + "px," + dy.toFixed(1) + "px)";
 }
 
+/* ---------- kesan peranti sentuh ----------
+   Satu ujian "hover: none" sahaja tidak mencukupi: sesetengah pelayar mudah alih
+   melaporkan hover, dan tetingkap desktop yang sempit pun perlukan kayu bedik.
+   Ujian ini juga diulang bila saiz atau jenis peranti berubah, bukan sekali sahaja. */
+function semakSentuh(){
+  if(!STAGE) return;
+  const sentuh = window.matchMedia("(hover: none)").matches
+              || window.matchMedia("(pointer: coarse)").matches
+              || (navigator.maxTouchPoints || 0) > 0
+              || window.innerWidth < 820;
+  STAGE.classList.toggle("touch", sentuh);
+}
+["(hover: none)", "(pointer: coarse)"].forEach(function(q){
+  const mq = window.matchMedia(q);
+  if(mq.addEventListener) mq.addEventListener("change", semakSentuh);
+  else if(mq.addListener) mq.addListener(semakSentuh);
+});
+window.addEventListener("resize", semakSentuh);
+window.addEventListener("orientationchange", semakSentuh);
+if(("ontouchstart" in window) || (navigator.maxTouchPoints || 0) > 0) semakSentuh();
+
 /* ---------- butang pada kanvas ---------- */
 BTNSCAN.addEventListener("click", () => { if(hampir) imbas(hampir); });
 document.getElementById("m3-zoomin") .addEventListener("click", () => { jarak = Math.max(4.5, jarak - 1.2); });
@@ -1681,7 +1702,7 @@ function hidupkan(){
       binaSenarai();
       NOTE.hidden = true;
       HUD.hidden = false;
-      if(window.matchMedia("(hover: none)").matches) STAGE.classList.add("touch");
+      semakSentuh();
     }catch(err){
       console.error("Bengkel 3D gagal:", err);
       gagal("Paparan 3D tidak dapat dimuatkan pada peranti ini.");
