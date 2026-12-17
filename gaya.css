@@ -255,3 +255,13 @@ body.kb-kunci{ overflow:hidden; }
 }
 .kb-zum-adegan.kb-sedang-besar{ background:var(--err) !important; border-color:var(--err) !important; }
 .kb-zum-adegan.kb-sedang-besar:hover{ background:#991B1B !important; }
+
+/* ---- nama tab penuh turun sehingga skrin 1340px ----
+   Asalnya nama penuh hanya pada 1500px ke atas, jadi laptop 1366px
+   dapat nama pendek. Ruang dijimatkan dengan padding dan saiz huruf
+   yang sedikit lebih kecil, bukan dengan memendekkan nama. */
+@media(min-width:1340px) and (max-width:1499px){
+  .kb-nav a .lbl-full{ display:inline; }
+  .kb-nav a .lbl-short{ display:none; }
+  .kb-nav a{ padding:9px 5px; font-size:.85rem; }
+}
