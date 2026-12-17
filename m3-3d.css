@@ -1,0 +1,101 @@
+/* ===== Bahagian 3: Imbas Bengkel 3D ===== */
+#m3 .m3-mode{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 14px;border-bottom:2px solid var(--border);background:#F8FAFC}
+#m3 .m3-mode .m3-mlabel{font-family:var(--font-head);font-weight:700;font-size:.95rem;margin-right:2px}
+#m3 .m3-mbtn{min-height:42px;padding:6px 16px;border-radius:999px;border:2px solid var(--navy);background:var(--surface);color:var(--navy);font:inherit;font-weight:700;font-size:.95rem;cursor:pointer}
+#m3 .m3-mbtn[aria-pressed="true"]{background:var(--navy);color:#fff}
+#m3 .m3-mbtn:focus-visible{outline:3px solid var(--info);outline-offset:3px}
+
+#m3 .m3-stage{position:relative;width:100%;aspect-ratio:16/9;background:#C9DCEC;overflow:hidden;touch-action:none}
+#m3 .m3-stage canvas{display:block;width:100%;height:100%;outline:none}
+#m3 .m3-stage canvas:focus-visible{outline:4px solid var(--info);outline-offset:-4px}
+
+/* keadaan memuat / gagal */
+#m3 .m3-note{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;text-align:center;padding:24px;background:#E8ECF1;color:var(--ink)}
+#m3 .m3-note[hidden]{display:none}
+#m3 .m3-note p{margin:0;max-width:46ch;color:var(--muted)}
+#m3 .m3-note strong{font-family:var(--font-head);font-size:1.2rem;display:block}
+#m3 .m3-spin{width:38px;height:38px;border-radius:50%;border:5px solid #CBD5E1;border-top-color:var(--orange);animation:m3spin .9s linear infinite}
+@keyframes m3spin{to{transform:rotate(360deg)}}
+
+/* lapisan kawalan atas kanvas */
+#m3 .m3-hud{position:absolute;inset:0;pointer-events:none}
+#m3 .m3-hud[hidden]{display:none}
+#m3 .m3-hud>*{pointer-events:auto}
+#m3 .m3-tip{margin:0;position:absolute;left:12px;top:12px;right:12px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;
+  background:rgba(31,45,61,.84);color:#fff;border-radius:10px;padding:7px 12px;font-size:.88rem;font-weight:700;line-height:1.35}
+#m3 .m3-tip kbd{display:inline-block;background:#fff;color:#1A1D21;border-radius:5px;padding:0 6px;font-family:var(--font-head);font-size:.82rem;line-height:1.5;margin:0 1px}
+#m3 .m3-tip.hide{display:none}
+#m3 .m3-target{margin:0;position:absolute;left:50%;bottom:86px;transform:translateX(-50%);max-width:min(92%,460px);
+  background:#FFC72C;color:#1A1D21;border:3px solid #1A1D21;border-radius:12px;padding:7px 14px;font-weight:700;text-align:center;
+  font-size:.98rem;line-height:1.3;box-shadow:0 4px 0 rgba(26,29,33,.35)}
+#m3 .m3-target[hidden]{display:none}
+#m3 .m3-scan{position:absolute;right:14px;bottom:16px;display:inline-flex;align-items:center;gap:8px;min-height:56px;padding:10px 22px;
+  border:3px solid #1A1D21;border-radius:14px;background:var(--orange);color:#fff;font:inherit;font-family:var(--font-head);font-weight:700;
+  font-size:1.05rem;cursor:pointer;box-shadow:0 4px 0 rgba(26,29,33,.4)}
+#m3 .m3-scan:disabled{background:#9CA3AF;box-shadow:0 4px 0 rgba(26,29,33,.25);cursor:not-allowed}
+#m3 .m3-scan:not(:disabled):active{transform:translateY(3px);box-shadow:0 1px 0 rgba(26,29,33,.4)}
+#m3 .m3-scan kbd{background:#fff;color:#1A1D21;border-radius:5px;padding:0 7px;font-size:.84rem;line-height:1.6}
+#m3 .m3-mini{position:absolute;right:14px;top:58px;display:flex;flex-direction:column;gap:6px}
+#m3 .m3-mini button{width:44px;height:44px;border:2px solid #1A1D21;border-radius:10px;background:rgba(255,255,255,.92);
+  color:#1A1D21;font:inherit;font-weight:700;font-size:1.15rem;cursor:pointer;display:grid;place-items:center;padding:0}
+#m3 .m3-mini button:hover{background:#fff}
+#m3 .m3-found{margin:0;position:absolute;left:12px;bottom:16px;background:rgba(31,45,61,.84);color:#fff;border-radius:10px;
+  padding:6px 13px;font-family:var(--font-head);font-weight:700;font-size:.95rem}
+#m3 .m3-stick{position:absolute;left:16px;bottom:66px;width:118px;height:118px;border-radius:50%;
+  background:rgba(255,255,255,.3);border:3px solid rgba(26,29,33,.5);display:none;touch-action:none}
+#m3 .m3-stick .m3-knob{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;
+  background:#FFC72C;border:3px solid #1A1D21;pointer-events:none}
+#m3 .m3-stage.touch .m3-stick{display:block}
+#m3 :focus-visible.m3-scan,#m3 .m3-mini button:focus-visible{outline:3px solid #1D4ED8;outline-offset:3px}
+
+/* senarai objek untuk papan kekunci / pembaca skrin */
+#m3 .m3-list{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:8px;grid-template-columns:1fr}
+@media(min-width:620px) and (max-width:1149px){#m3 .m3-list{grid-template-columns:1fr 1fr}}
+#m3 .m3-list button{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:8px 12px;text-align:left;
+  border:2px solid var(--border);border-radius:10px;background:var(--surface);font:inherit;font-size:.98rem;color:var(--ink);cursor:pointer}
+#m3 .m3-list button:hover{border-color:var(--navy);background:#F8FAFC}
+#m3 .m3-list button .m3-dot{flex:0 0 26px;height:26px;border-radius:50%;background:#E5E7EB;display:grid;place-items:center;
+  font-family:var(--font-head);font-weight:700;font-size:.85rem}
+#m3 .m3-list button.found{border-color:var(--ok);background:#F0FDF4}
+#m3 .m3-list button.found .m3-dot{background:var(--ok);color:#fff}
+#m3 .m3-list button.safe{border-color:#9CA3AF;background:#F3F4F6;color:var(--muted)}
+#m3 details.m3-acc{margin-top:18px;border:2px solid var(--border);border-radius:var(--radius);background:var(--surface);padding:10px 14px}
+#m3 details.m3-acc summary{font-family:var(--font-head);font-weight:700;cursor:pointer;min-height:40px;display:flex;align-items:center}
+
+/* bertukar antara paparan 3D dan gambar 2D */
+#m3 .scene-card:not(.is2d) .scene-wrap,#m3 .scene-card:not(.is2d) .swipe-hint{display:none}
+#m3 .scene-card.is2d .m3-stage{display:none}
+
+/* petunjuk berbeza untuk tetikus dan untuk sentuhan */
+#m3 .m3-tc{display:none}
+#m3 .m3-stage.touch .m3-kb{display:none}
+#m3 .m3-stage.touch .m3-tc{display:inline}
+
+@media(max-width:760px){
+  #m3 .m3-mode{padding:8px 10px;gap:6px}
+  #m3 .m3-mode .m3-mlabel{font-size:.85rem;width:100%}
+  #m3 .m3-mbtn{min-height:38px;padding:4px 14px;font-size:.88rem;flex:1 1 0}
+  #m3 .m3-stage{aspect-ratio:auto;height:min(68vh,520px);min-height:380px}
+  #m3 .m3-tip{left:8px;right:8px;top:8px;font-size:.74rem;padding:5px 9px;gap:2px 9px;line-height:1.45}
+  #m3 .m3-tip kbd{font-size:.7rem;padding:0 4px}
+  #m3 .m3-tip{top:52px}
+  #m3 .m3-mini{top:8px;bottom:auto;right:8px;flex-direction:row;gap:5px}
+  #m3 .m3-mini button{width:38px;height:38px;font-size:1rem}
+  #m3 .m3-found{top:auto;bottom:16px;left:116px;font-size:.82rem;padding:5px 10px}
+  #m3 .m3-target{left:8px;right:8px;bottom:76px;transform:none;max-width:none;font-size:.86rem;padding:6px 10px}
+  #m3 .m3-stick{left:10px;bottom:12px;width:96px;height:96px}
+  #m3 .m3-stick .m3-knob{width:44px;height:44px;margin:-22px 0 0 -22px}
+  #m3 .m3-scan{right:10px;bottom:20px;min-height:50px;padding:8px 18px;font-size:.98rem}
+  #m3 .m3-stage:not(.touch) .m3-found{bottom:16px;left:10px}
+}
+@media(prefers-reduced-motion:reduce){#m3 .m3-spin{animation:none}}
+#m3 .m3-fokus{position:absolute;left:50%;transform:translateX(-50%);bottom:14px;display:flex;align-items:center;gap:12px;
+  padding:8px 10px 8px 16px;border-radius:999px;background:rgba(31,45,61,.94);color:#fff;font-weight:700;font-size:.95rem;
+  box-shadow:0 6px 18px rgba(0,0,0,.28);z-index:3;max-width:calc(100% - 24px)}
+#m3 .m3-fokus[hidden]{display:none}
+#m3 .m3-fokus button{min-height:40px;padding:8px 16px;border:0;border-radius:999px;background:var(--yellow);color:var(--ink);
+  font:inherit;font-weight:700;cursor:pointer;white-space:nowrap}
+#m3 .m3-fokus button:hover{background:#FFD75E}
+#m3 .m3-fokus button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media(max-width:620px){#m3 .m3-fokus{bottom:auto;top:52px;font-size:.85rem;padding:6px 8px 6px 12px;gap:8px}
+  #m3 .m3-fokus button{min-height:36px;padding:6px 12px}}

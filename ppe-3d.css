@@ -1,0 +1,49 @@
+/* =====================================================================
+   Bahagian 4 (PPE) — paparan model 3D.
+   Hanya berkuat kuasa apabila ppe-3d.js berjaya memasang kanvasnya dan
+   menambah kelas .psx-3d; tanpanya avatar SVG kekal seperti biasa.
+   ===================================================================== */
+
+.psx-orang.psx-3d{
+  width:clamp(240px, 27vw, 400px);
+  height:clamp(320px, 52vh, 560px);
+  filter:none;                         /* bayang sebenar datang dari pentas 3D */
+}
+.psx-orang.psx-3d > svg{ display:none !important; }
+
+.psx-kanvas{
+  position:absolute; inset:0; display:block;
+  width:100%; height:100%;
+  touch-action:none;                   /* seretan memutar model, bukan menatal */
+  cursor:grab;
+  border-radius:20px;
+}
+.psx-orang.psx-seret .psx-kanvas{ cursor:grabbing; }
+.psx-kanvas:focus-visible{ outline:3px solid var(--nyala); outline-offset:4px; }
+
+/* titik maklumat diletakkan semula setiap bingkai oleh skrip, jadi
+   sebarang lengah peralihan mesti dimatikan supaya ia tidak bergetar */
+.psx-orang.psx-3d .psx-titik{
+  transition:opacity .16s linear !important;
+  transition-delay:0s !important;
+  transform:none !important;
+}
+
+/* petunjuk kawalan di bawah model */
+.psx-putar{
+  position:absolute; left:50%; bottom:0; transform:translateX(-50%);
+  display:inline-flex; align-items:center; gap:7px; margin:0;
+  padding:6px 13px; border-radius:999px; white-space:nowrap;
+  font-size:.82rem; font-weight:700; line-height:1; color:#5B6B7A;
+  background:rgba(255,255,255,.76); border:1px solid var(--garis);
+  backdrop-filter:blur(6px); pointer-events:none;
+}
+.psx-putar svg{ width:15px; height:15px; flex:0 0 15px; }
+
+@media(max-width:1180px){
+  .psx-orang.psx-3d{ width:min(290px, 74%); height:clamp(280px, 40vh, 400px); }
+  .psx-putar{ font-size:.76rem; padding:5px 11px; }
+}
+@media(prefers-reduced-motion:reduce){
+  .psx-orang.psx-3d .psx-titik{ transition:none !important; }
+}
